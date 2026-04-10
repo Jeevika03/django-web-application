@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Sales History{% endblock %}
+
+{% block content %}
+
+<div style="max-width:1100px; margin:auto;">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="section-title text-white m-0">Sales History</h3>
+    <a class="btn btn-success" href="{% url 'sale_create' %}">+ New Sale</a>
+  </div>
+
+  <div class="premium-card">
+    <div class="white-card">
+
+      <div class="table-responsive">
+        <table class="table table-modern mb-0">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Date</th>
+              <th>Customer</th>
+              <th>Total</th>
+              <th>Open</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in sales %}
+            <tr>
+              <td>#{{ s.id }}</td>
+              <td>{{ s.created_at|date:"d M Y, h:i A" }}</td>
+              <td>{{ s.customer_name|default:"-" }}</td>
+              <td>₹{{ s.total_amount }}</td>
+              <td>
+                <a class="btn btn-sm btn-outline-dark"
+                   href="{% url 'sale_detail' s.id %}">
+                   View
+                </a>
+                <a class="btn btn-sm btn-primary"
+   href="{% url 'invoices_by_customer' s.customer_name %}">
+  Invoices
+</a>
+
+                <form method="post"
+          action="{% url 'sale_delete' s.id %}"
+          style="display:inline;">
+        {% csrf_token %}
+        <button type="submit"
+                class="btn btn-danger btn-sm"
+                onclick="return confirm('Are you sure you want to delete this sale?');">
+            Delete
+        </button>
+    </form>
+</td>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="5" class="text-center text-muted">
+                No sales yet
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

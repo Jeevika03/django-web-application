@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Add Medicine{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+    <div class="form-header">
+        <h2>Add Medicine</h2>
+    </div>
+
+    <div class="form-body">
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label required">Name</label>
+                <input type="text" class="form-control" name="name" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label required">Batch No</label>
+                <input type="text" class="form-control" name="batch_no" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label required">Expiry Date</label>
+                <input type="date" class="form-control" name="expiry_date" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label required">Price</label>
+                <input type="number" class="form-control" name="price" min="0" step="0.01" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label required">Quantity</label>
+                <input type="number" class="form-control" name="quantity" min="0" required>
+            </div>
+
+            <button type="submit" class="btn btn-save">Save Medicine</button>
+
+            <a href="{% url 'dashboard' %}" class="btn-back">Back to Dashboard</a>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

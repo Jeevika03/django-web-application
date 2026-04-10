@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Replacement Receipt{% endblock %}
+
+{% block content %}
+
+<div class="receipt-wrap">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h2 class="mb-1 fw-bold">Replacement Receipt</h2>
+      <div class="text-muted">Return ID: {{ return_obj.id }}</div>
+    </div>
+
+    <button class="btn btn-success" onclick="window.print()">Print</button>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-lg-6">
+      <div class="card shadow-sm receipt-card">
+        <div class="card-body">
+          <p class="mb-2"><b>Supplier:</b> {{ return_obj.supplier }}</p>
+          <p class="mb-0"><b>Medicine:</b> {{ return_obj.medicine }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-6">
+      <div class="card shadow-sm receipt-card">
+        <div class="card-body">
+          <p class="mb-2"><b>Returned Qty:</b> {{ return_obj.returned_qty }}</p>
+          <p class="mb-2"><b>Unit Cost:</b> ₹{{ return_obj.unit_cost }}</p>
+          <p class="mb-0"><b>Returned Value:</b> ₹{{ returned_value }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm receipt-card mb-4">
+    <div class="card-header fw-bold">Replacement Details</div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-striped mb-0 align-middle">
+          <thead>
+            <tr>
+              <th>Qty Received</th>
+              <th>New Batch</th>
+              <th>New Expiry</th>
+              <th class="text-end">Received Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{{ replacement.qty_received }}</td>
+              <td>{{ replacement.new_batch }}</td>
+              <td>{{ replacement.new_expiry }}</td>
+              <td class="text-end">₹{{ received_value }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm receipt-card">
+    <div class="card-body">
+      <div class="d-flex justify-content-between">
+        <span class="fw-bold">Credit Created (if replacement is less):</span>
+        <span class="fw-bold text-danger">₹{{ credit_created }}</span>
+      </div>
+      <hr>
+      <div class="d-flex justify-content-between">
+        <span class="fw-bold">Supplier Credit Balance Now:</span>
+        <span class="fw-bold">₹{{ supplier_credit_balance }}</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

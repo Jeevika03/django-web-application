@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Expiry Products{% endblock %}
+
+{% block content %}
+
+<div class="wrap">
+  <div class="page-card">
+
+    <div class="page-head">
+      <a class="back-link" href="{% url 'dashboard' %}">Back</a>
+      <h1>Expiry Products (Category Wise)</h1>
+    </div>
+
+    <div class="page-body">
+
+      <!-- ✅ REAL FILTER FORM (Django GET) -->
+      <form method="get" class="filter-row">
+        <select name="category">
+          <option value="">All Categories</option>
+
+          {% for c in categories %}
+            <option value="{{ c.id }}"
+              {% if selected_category == c.id|stringformat:"s" %}selected{% endif %}>
+              {{ c.name }}
+            </option>
+          {% endfor %}
+        </select>
+
+        <button type="submit" class="btn-filter">Filter</button>
+      </form>
+
+      <!-- ✅ REAL date range -->
+      <div class="info-box">
+        Showing items expiring between <strong>{{ today }}</strong> and <strong>{{ soon }}</strong>
+      </div>
+
+      <!-- ✅ EXPIRED -->
+      <h4 class="mt-4">Expired</h4>
+
+<div class="table-responsive">
+<table class="table table-dark table-bordered align-middle">
+    <thead>
+        <tr>
+            <th style="width:30%">Name</th>
+            <th style="width:25%">Category</th>
+            <th style="width:25%">Expiry</th>
+            <th style="width:20%">Qty</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in expired_products %}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.category.name }}</td>
+            <td>{{ item.expiry_date }}</td>
+            <td>{{ item.quantity }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" class="text-center">No expired products</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+<h4 class="mt-4">Expiring Soon (Next 30 Days)</h4>
+
+<div class="table-responsive">
+<table class="table table-dark table-bordered align-middle">
+    <thead>
+        <tr>
+            <th style="width:30%">Name</th>
+            <th style="width:25%">Category</th>
+            <th style="width:25%">Expiry</th>
+            <th style="width:20%">Qty</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in expiring_soon %}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.category.name }}</td>
+            <td>{{ item.expiry_date }}</td>
+            <td>{{ item.quantity }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" class="text-center">No products expiring soon</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Stock Adjustment{% endblock %}
+
+{% block content %}
+
+<div style="max-width:700px; margin:auto;">
+
+    <div class="premium-card">
+        <h3 class="text-white mb-4">Stock Adjustment</h3>
+
+        <div class="white-card">
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Medicine</label>
+                    <select name="medicine" class="form-select" required>
+                        {% for m in medicines %}
+                        <option value="{{ m.id }}">
+                            {{ m.name }} (Stock: {{ m.quantity }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Adjustment Type</label>
+                    <select name="adjustment_type" class="form-select">
+                        <option value="DAMAGED">Damaged</option>
+                        <option value="RETURN">Returned</option>
+                        <option value="EXPIRED">Expired</option>
+                        <option value="CORRECTION">Correction</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Quantity</label>
+                    <input type="number" name="quantity" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Reason</label>
+                    <textarea name="reason" class="form-control"></textarea>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success">
+                        Save Adjustment
+                    </button>
+
+                    <a href="{% url 'dashboard' %}" class="btn btn-outline-light">
+                        Back
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

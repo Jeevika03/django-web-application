@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+{% block title %}Stock Dashboard{% endblock %}
+
+{% block content %}
+
+<div style="max-width:1200px; margin:auto;">
+
+  <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h2 class="m-0 text-white">📦 Stock Dashboard</h2>
+    <a href="{% url 'dashboard' %}" class="btn btn-outline-light">Back to Main Dashboard</a>
+  </div>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  <!-- COUNTS -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="stat-card danger">
+        <div class="stat-title">Out of Stock Medicines</div>
+        <div class="stat-value">{{ out_medicine_count }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="stat-card warning">
+        <div class="stat-title">Low Stock Medicines (≤ {{ low_med_limit }})</div>
+        <div class="stat-value">{{ low_medicine_count }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="stat-card danger">
+        <div class="stat-title">Out of Stock Items</div>
+        <div class="stat-value">{{ out_item_count }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="stat-card warning">
+        <div class="stat-title">Low Stock Items (≤ {{ low_item_limit }})</div>
+        <div class="stat-value">{{ low_item_count }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEDICINES OUT -->
+  <div class="premium-card mb-4">
+    <h5 class="text-white mb-3">💊 Medicines - Out of Stock</h5>
+
+    <div class="white-card p-0">
+      <div class="table-responsive">
+        <table class="table table-modern mb-0">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Batch</th>
+              <th>Expiry</th>
+              <th>Qty</th>
+              <th>Price (₹)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for m in out_medicines %}
+            <tr>
+              <td>{{ m.name }}</td>
+              <td>{{ m.batch }}</td>
+              <td>{{ m.expiry }}</td>
+              <td><b>{{ m.qty }}</b></td>
+              <td>{{ m.price }}</td>
+              <td>
+                {% if m.source == "MedicineModel" %}
+                  <a href="{% url 'update_medicine_stock' m.id %}" class="btn btn-sm btn-success">Update</a>
+                {% else %}
+                  <span class="badge bg-secondary">Update in Products</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="6" class="text-center text-muted">No out-of-stock medicines</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEDICINES LOW -->
+  <div class="premium-card mb-4">
+    <h5 class="text-white mb-3">💊 Medicines - Low Stock (≤ {{ low_med_limit }})</h5>
+
+    <div class="white-card p-0">
+      <div class="table-responsive">
+        <table class="table table-modern mb-0">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Batch</th>
+              <th>Expiry</th>
+              <th>Qty</th>
+              <th>Price (₹)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for m in low_medicines %}
+            <tr>
+              <td>{{ m.name }}</td>
+              <td>{{ m.batch }}</td>
+              <td>{{ m.expiry }}</td>
+              <td><b>{{ m.qty }}</b></td>
+              <td>{{ m.price }}</td>
+              <td>
+                {% if m.source == "MedicineModel" %}
+                  <a href="{% url 'update_medicine_stock' m.id %}" class="btn btn-sm btn-success">Update</a>
+                {% else %}
+                  <span class="badge bg-secondary">Update in Products</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="6" class="text-center text-muted">No low-stock medicines</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ITEMS OUT -->
+  <div class="premium-card mb-4">
+    <h5 class="text-white mb-3">🧾 Items - Out of Stock</h5>
+
+    <div class="white-card p-0">
+      <div class="table-responsive">
+        <table class="table table-modern mb-0">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Qty</th>
+              <th>Unit Price (₹)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for i in out_items %}
+            <tr>
+              <td>{{ i.name }}</td>
+              <td>{{ i.category }}</td>
+              <td><b>{{ i.quantity }}</b></td>
+              <td>{{i.price|floatformat:2 }}</td>
+              <td>
+                <a href="{% url 'update_item_stock' i.id %}" class="btn btn-sm btn-success">Update</a>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5" class="text-center text-muted">No out-of-stock items</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ITEMS LOW -->
+  <div class="premium-card">
+    <h5 class="text-white mb-3">🧾 Items - Low Stock (≤ {{ low_item_limit }})</h5>
+
+    <div class="white-card p-0">
+      <div class="table-responsive">
+        <table class="table table-modern mb-0">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Qty</th>
+              <th>Unit Price (₹)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for i in low_items %}
+            <tr>
+              <td>{{ i.name }}</td>
+              <td>{{ i.category }}</td>
+              <td><b>{{ i.quantity }}</b></td>
+              <td>₹ {{ i.price|floatformat:2 }}</td>
+
+              <td>
+                <a href="{% url 'update_item_stock' i.id %}" class="btn btn-sm btn-success">Update</a>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5" class="text-center text-muted">No low-stock items</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}
